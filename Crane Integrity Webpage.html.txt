@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Crane Integrity provides specialist crane engineering, lifting equipment design verification, asset integrity and technical assurance services across Australia.">
+<title>Crane Integrity | Engineering & Technical Assurance</title>
+
+<style>
+:root {
+  --green: #184228;
+  --dark: #102c1c;
+  --white: #ffffff;
+  --light: #f4f6f4;
+  --grey: #647067;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202923;
+  line-height: 1.65;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+header {
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+
+nav {
+  min-height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: var(--green);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.logo span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--grey);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.button {
+  display: inline-block;
+  padding: 13px 25px;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+  border-radius: 3px;
+  transition: .2s;
+}
+
+.button:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+}
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(8,25,15,.93), rgba(8,25,15,.55)),
+    url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+}
+
+.hero-content {
+  max-width: 760px;
+  padding: 100px 0;
+}
+
+.eyebrow {
+  color: #a8c6af;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.1;
+  margin-bottom: 25px;
+  font-weight: 800;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #e1e8e2;
+  max-width: 620px;
+  margin-bottom: 35px;
+}
+
+section { padding: 95px 0; }
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 50px;
+}
+
+.section-heading h2 {
+  color: var(--green);
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.section-heading p { color: var(--grey); }
+
+.services {
+  background: var(--light);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  background: white;
+  padding: 35px 30px;
+  border-bottom: 3px solid transparent;
+  transition: .25s;
+}
+
+.service-card:hover {
+  border-color: var(--green);
+  transform: translateY(-5px);
+}
+
+.service-number {
+  font-size: 14px;
+  color: #78917e;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.service-card h3 {
+  color: var(--green);
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+
+.service-card p {
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about-image {
+  min-height: 440px;
+  background:
+    url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1100&q=85")
+    center/cover;
+}
+
+.about-text h2 {
+  font-size: 40px;
+  line-height: 1.2;
+  color: var(--green);
+  margin-bottom: 25px;
+}
+
+.about-text p {
+  color: var(--grey);
+  margin-bottom: 20px;
+}
+
+.sectors {
+  background: var(--dark);
+  color: white;
+}
+
+.sectors .section-heading h2 { color: white; }
+.sectors .section-heading p { color: #c5d0c8; }
+
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.sector {
+  border-top: 2px solid #77947e;
+  padding: 25px 5px;
+}
+
+.sector h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.sector p {
+  color: #c5d0c8;
+  font-size: 13px;
+}
+
+.approach {
+  background: var(--light);
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+.approach-item h3 {
+  color: var(--green);
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.approach-item p {
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.contact {
+  background: white;
+}
+
+.contact-box {
+  background: var(--green);
+  color: white;
+  padding: 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.contact-box h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.contact-box p { color: #d8e3da; }
+
+.contact-box .button {
+  background: white;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+footer {
+  background: #102c1c;
+  color: #c5d0c8;
+  padding: 40px 0;
+  font-size: 13px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer strong { color: white; }
+
+@media(max-width: 800px) {
+  .nav-links { gap: 12px; font-size: 12px; }
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr; gap: 35px; }
+  .sector-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-box { padding: 40px 25px; flex-direction: column; align-items: flex-start; }
+}
+
+@media(max-width: 550px) {
+  nav { flex-direction: column; padding: 15px 0; gap: 12px; }
+  .nav-links { flex-wrap: wrap; justify-content: center; }
+  .hero { min-height: 550px; }
+  .service-grid, .approach-grid { grid-template-columns: 1fr; }
+  .sector-grid { grid-template-columns: 1fr 1fr; }
+  section { padding: 65px 0; }
+  .about-image { min-height: 280px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">
+        CRANE INTEGRITY
+        <span>ENGINEERING & TECHNICAL ASSURANCE</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#industries">Industries</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">Specialist Crane & Lifting Engineering</div>
+      <h1>Engineering confidence in every lift.</h1>
+      <p>
+        Independent engineering expertise delivering crane,
+        lifting equipment and mechanical integrity solutions
+        for Australia's most demanding industries.
+      </p>
+      <a href="#contact" class="button">Discuss Your Project</a>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">What We Do</div>
+      <h2>Specialist engineering solutions.</h2>
+      <p>
+        Technical expertise across the lifecycle of cranes,
+        lifting equipment and mechanical assets.
+        From engineering design through to operational integrity,
+        we provide practical, technically sound solutions.
+      </p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div class="service-number">01 / ENGINEERING</div>
+        <h3>Crane Engineering</h3>
+        <p>
+          Engineering assessment, design calculations,
+          structural analysis, mechanical assessment and
+          technical support for crane systems and lifting equipment.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">02 / VERIFICATION</div>
+        <h3>Design Verification</h3>
+        <p>
+          Independent design verification of lifting beams,
+          lifting frames, below-the-hook devices and
+          other lifting plant against applicable standards
+          and engineering requirements.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">03 / INTEGRITY</div>
+        <h3>Asset Integrity</h3>
+        <p>
+          Crane integrity assessments, structural evaluations,
+          condition assessments and engineering support
+          to maintain asset reliability and operational safety.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">04 / INSPECTION</div>
+        <h3>Inspection & Assessment</h3>
+        <p>
+          Engineering inspections, defect assessments,
+          failure investigations and technical evaluations
+          of lifting equipment and associated components.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">05 / LIFE EXTENSION</div>
+        <h3>Life Extension</h3>
+        <p>
+          Fatigue assessments, remaining life evaluations
+          and engineering strategies to support the continued
+          operation of ageing crane infrastructure.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">06 / ASSURANCE</div>
+        <h3>Technical Assurance</h3>
+        <p>
+          Engineering compliance reviews, standards interpretation,
+          risk assessments and technical advisory services
+          for complex lifting operations and equipment.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-image"></div>
+
+      <div class="about-text">
+        <div class="eyebrow">About Crane Integrity</div>
+        <h2>Engineering expertise built around integrity.</h2>
+
+        <p>
+          Crane Integrity is an independent engineering consultancy
+          specialising in cranes, lifting equipment and mechanical
+          asset integrity.
+        </p>
+
+        <p>
+          We combine practical industry experience with detailed
+          engineering analysis to deliver solutions that address
+          the technical and operational challenges of lifting
+          equipment.
+        </p>
+
+        <p>
+          Our approach is founded on engineering rigour,
+          technical independence and a clear understanding
+          of the environments in which our clients operate.
+        </p>
+
+        <a href="#contact" class="button">Work With Us</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="sectors" id="industries">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Industry Experience</div>
+      <h2>Supporting critical industries.</h2>
+      <p>
+        Engineering support for complex assets and
+        high-risk operating environments.
+      </p>
+    </div>
+
+    <div class="sector-grid">
+
+      <div class="sector">
+        <h3>Mining & Resources</h3>
+        <p>
+          Crane systems, materials handling and
+          heavy industrial lifting equipment.
+        </p>
+      </div>
+
+      <div class="sector">
+        <h3>Oil & Gas</h3>
+        <p>
+          Offshore cranes, marine lifting systems
+          and asset integrity management.
+        </p>
+      </div>
+
+      <div class="sector">
+        <h3>Defence</h3>
+        <p>
+          Engineering assurance and specialist
+          lifting equipment support.
+        </p>
+      </div>
+
+      <div class="sector">
+        <h3>Heavy Industry</h3>
+        <p>
+          Overhead cranes, industrial machinery
+          and critical lifting infrastructure.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Our Approach</div>
+      <h2>Technical rigour. Practical outcomes.</h2>
+      <p>
+        Engineering decisions should be supported by sound
+        technical analysis and a clear understanding of
+        operational risk.
+      </p>
+    </div>
+
+    <div class="approach-grid">
+
+      <div class="approach-item">
+        <h3>Engineering Integrity</h3>
+        <p>
+          Independent, objective engineering assessments
+          supported by sound calculations, technical evidence
+          and applicable engineering standards.
+        </p>
+      </div>
+
+      <div class="approach-item">
+        <h3>Practical Experience</h3>
+        <p>
+          Solutions informed by real-world crane operations,
+          maintenance requirements and the challenges
+          of industrial environments.
+        </p>
+      </div>
+
+      <div class="approach-item">
+        <h3>Risk-Based Thinking</h3>
+        <p>
+          A structured approach to identifying hazards,
+          evaluating equipment condition and managing
+          engineering and operational risks.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="contact-box">
+      <div>
+        <div class="eyebrow">Start a Conversation</div>
+        <h2>Have an engineering challenge?</h2>
+        <p>
+          Get in touch to discuss your crane engineering,
+          lifting equipment or asset integrity requirements.
+        </p>
+      </div>
+
+      <!-- REPLACE WITH YOUR EMAIL ADDRESS -->
+      <a href="mailto:YOUR-EMAIL@DOMAIN.COM"
+         class="button">Contact Crane Integrity</a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <strong>CRANE INTEGRITY PTY LTD</strong><br>
+        Engineering & Technical Assurance
+      </div>
+
+      <div>
+        © <span id="year"></span> Crane Integrity Pty Ltd.
+        All rights reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
